@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "socialmediascraper-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Discover social research API operations and preview requests offline. Paid data execution is disabled by default.",
   "author": {
     "name": "SocialMediaScraper",
