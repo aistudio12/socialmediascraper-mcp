@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "socialmediascraper": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/aistudio12/socialmediascraper-mcp@f15efa32640a431b67e8012a1bc4f63021c5c35a",
+        "socialmediascraper-mcp"
+      ],
+      "env": {
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+      }
+    }
+  }
+}

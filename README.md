@@ -37,6 +37,14 @@ The process speaks MCP on standard input/output. Add it to a compatible client, 
 
 No API key is needed for the first three tools. Start by asking the client to list transcript operations, describe one operation, then preview the request using your own research inputs. This does not query social media data.
 
+## Portable Agent Plugin
+
+The root `plugin.json` and `mcp.json` target the [Agent Plugins 1.0.0 specification](https://agent-plugins.org/). Both documents are checked against the canonical schemas. A compatible client can import this repository as a plugin; availability and installation UI vary by client.
+
+This configuration requires [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx`) on your PATH and Python 3.11+. The first start downloads Python dependencies and installs the adapter from public commit `f15efa32640a431b67e8012a1bc4f63021c5c35a`. It explicitly disables paid execution and sets the estimated process budget to zero. Discovery and previews then work without an API key.
+
+The pinned Git installation was tested through a real stdio MCP client: four tools were discovered, all 197 operation descriptions were available, a preview succeeded, and paid execution was rejected. This is a protocol and installation test; it does not claim a completed Cursor or Grok in-app test. Enabling paid execution requires a deliberate local configuration change and the approval process described below.
+
 ## Explicitly enable paid requests
 
 Create an API key and fund prepaid credits on the [website](https://socialmediascraper.org/). Review [current prices](https://socialmediascraper.org/pricing) and the [documentation](https://socialmediascraper.org/docs/) first. Set these variables **locally** in the process environment; do not commit them or put the API key in a tool argument:

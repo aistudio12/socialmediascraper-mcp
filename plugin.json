@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "socialmediascraper-mcp",
+  "version": "0.1.0",
+  "description": "Discover social research API operations and preview requests offline. Paid data execution is disabled by default.",
+  "author": {
+    "name": "SocialMediaScraper",
+    "url": "https://socialmediascraper.org/"
+  },
+  "homepage": "https://socialmediascraper.org/",
+  "repository": "https://github.com/aistudio12/socialmediascraper-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "social-media",
+    "api",
+    "research",
+    "python"
+  ]
+}
