@@ -1,5 +1,7 @@
 # SocialMediaScraper MCP adapter
 
+[![SocialMediaScraper MCP adapter on Glama](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp)
+
 A local, open-source stdio MCP server for discovering and calling the documented [SocialMediaScraper](https://socialmediascraper.org/) REST API. It includes a 197-operation OpenAPI snapshot (2026-11-23.2). This repository implements a **client adapter**, not the backend of the hosted API or hosted MCP service.
 
 ## What it provides
