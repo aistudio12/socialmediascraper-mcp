@@ -1,5 +1,9 @@
 # SocialMediaScraper MCP adapter
 
+**Version 0.1.1 source update.** This update resolves six YouTube required-alternative metadata spellings against the actual request-schema key `channel_id`. Input keys remain schema-exact; `channelId` is not accepted as a request parameter. Descriptions retain the original `x-required-any-of` and expose `resolved_required_any_of` separately. No live or paid data query was used to validate this correction.
+
+The portable `mcp.json` configuration pins the exact public source commit containing this correction. The Python package has not been uploaded to PyPI; use the documented source installation. The MIT license applies to this client adapter, while backend API requests require a separate commercial account and prepaid credits.
+
 [![SocialMediaScraper MCP adapter on Glama](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp)
 
 A local, open-source stdio MCP server for discovering and calling the documented [SocialMediaScraper](https://socialmediascraper.org/) REST API. It includes a 197-operation OpenAPI snapshot (2026-11-23.2). This repository implements a **client adapter**, not the backend of the hosted API or hosted MCP service.
