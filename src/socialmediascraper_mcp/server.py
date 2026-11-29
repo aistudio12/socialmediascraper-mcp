@@ -38,7 +38,7 @@ ATTEMPTS: dict[str, str] = {}
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 
 mcp = MCPServer(
-    "SocialMediaScraper", version="0.1.0", website_url=ORIGIN,
+    "SocialMediaScraper", version="0.1.1", website_url=ORIGIN,
     instructions=(
         "Discover and describe operations before planning a request. "
         "API data requests consume prepaid credits. Obtain the user's approval before "
@@ -64,23 +64,45 @@ def operation(operation_id: str) -> dict[str, Any]:
     return OPERATIONS[operation_id]
 
 
+def input_schema(op: dict[str, Any]) -> dict[str, Any]:
+    if op["method"] == "GET":
+        params = [p for p in op.get("parameters", []) if p["in"] == "query"]
+        return {"type": "object", "properties": {p["name"]: p["schema"] for p in params},
+                  "required": [p["name"] for p in params if p.get("required")],
+                  "additionalProperties": False}
+    return {**op["requestBody"]["content"]["application/json"]["schema"],
+            "additionalProperties": False}
+
+
+def required_alternatives(op: dict[str, Any], schema: dict[str, Any]) -> list[list[str]]:
+    """Resolve metadata spelling only; accepted input keys remain schema-exact."""
+    fields = schema.get("properties", {})
+    normalize = lambda name: re.sub(r"[^a-z0-9]", "", name.casefold())
+    resolved = []
+    for group in op.get("x-required-any-of", []):
+        names = []
+        for name in group:
+            if name in fields:
+                names.append(name)
+                continue
+            matches = [field for field in fields if normalize(field) == normalize(name)]
+            if len(matches) != 1:
+                raise InputError("Required-field metadata does not uniquely match the request schema")
+            names.append(matches[0])
+        resolved.append(list(dict.fromkeys(names)))
+    return resolved
+
+
 def request_plan(operation_id: str, parameters: dict[str, Any], idempotency_key: str) -> dict[str, Any]:
     op = operation(operation_id)
     if not re.fullmatch(r"[A-Za-z0-9_.:-]{8,128}", idempotency_key):
         raise InputError("idempotency_key must have 8-128 ASCII letters, digits, _, ., :, or -")
-    if op["method"] == "GET":
-        params = [p for p in op.get("parameters", []) if p["in"] == "query"]
-        schema = {"type": "object", "properties": {p["name"]: p["schema"] for p in params},
-                  "required": [p["name"] for p in params if p.get("required")],
-                  "additionalProperties": False}
-    else:
-        schema = {**op["requestBody"]["content"]["application/json"]["schema"],
-                  "additionalProperties": False}
+    schema = input_schema(op)
     errors = sorted(Draft202012Validator(schema).iter_errors(parameters), key=lambda e: str(e.path))
     if errors:
         # Do not echo user-supplied values or potential credentials into an exception.
         raise InputError("Invalid parameters; see describe_operation for field types and required fields")
-    for alternatives in op.get("x-required-any-of", []):
+    for alternatives in required_alternatives(op, schema):
         if not any(parameters.get(key) not in (None, "", []) for key in alternatives):
             raise InputError("Supply at least one field from: " + ", ".join(alternatives))
     price = op["x-price"]
@@ -116,7 +138,10 @@ def list_operations(search: str = "", platform: str = "", offset: int = 0, limit
 @mcp.tool(structured_output=True, annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))
 def describe_operation(operation_id: str) -> dict[str, Any]:
     """Read input schemas, published snapshot price and verification status. No data query."""
-    return operation(operation_id)
+    op = operation(operation_id)
+    resolved = required_alternatives(op, input_schema(op))
+    return {**op, "resolved_required_any_of": resolved,
+            "required_metadata_note": "Input keys follow the request schema. Raw x-required-any-of is retained; spelling aliases are resolved only when uniquely matched."}
 
 
 @mcp.tool(structured_output=True, annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))
@@ -132,7 +157,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def send(plan: dict, api_key: str) -> dict[str, Any]:
     headers = {"x-api-key": api_key, "Idempotency-Key": plan["idempotency_key"],
-               "Accept": "application/json", "User-Agent": "SocialMediaScraper-MCP/0.1.0"}
+               "Accept": "application/json", "User-Agent": "SocialMediaScraper-MCP/0.1.1"}
     payload = None
     if plan["body"] is not None:
         payload = json.dumps(plan["body"]).encode()
