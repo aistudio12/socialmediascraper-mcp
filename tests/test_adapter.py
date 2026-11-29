@@ -12,6 +12,42 @@ from socialmediascraper_mcp import server as app
 
 
 class OfflineTests(unittest.TestCase):
+    youtube_operations = ["youtube_profile", "youtube_channel_videos", "youtube_channel_playlists",
+                          "youtube_channel_lives", "youtube_channel_community_posts", "youtube_shorts"]
+
+    def test_documented_youtube_channel_id_is_accepted_offline(self):
+        with patch("urllib.request.build_opener", side_effect=AssertionError("unexpected network")):
+            for name in self.youtube_operations:
+                with self.subTest(operation=name):
+                    plan = app.preview_request(name, {"channel_id": "UC_example_channel"}, "youtube-plan-001")
+                    self.assertIn("channel_id=UC_example_channel", plan["url"])
+
+    def test_youtube_unknown_input_spelling_and_empty_alternatives_rejected(self):
+        for name in self.youtube_operations:
+            for parameters in [{"channelId": "UC_example_channel"}, {}, {"channel_id": ""}]:
+                with self.subTest(operation=name, parameters=parameters), self.assertRaises(ValueError):
+                    app.preview_request(name, parameters, "youtube-plan-002")
+
+    def test_raw_youtube_metadata_is_preserved_in_descriptions(self):
+        description = app.describe_operation("youtube_channel_videos")
+        self.assertEqual(description["x-required-any-of"], [["channelId", "handle"]])
+        self.assertEqual(description["resolved_required_any_of"], [["channel_id", "handle"]])
+        self.assertEqual(app.OPERATIONS["youtube_channel_videos"]["x-required-any-of"], [["channelId", "handle"]])
+
+    def test_ambiguous_or_missing_metadata_mapping_is_rejected(self):
+        op = {"x-required-any-of": [["channelID"]]}
+        with self.assertRaises(ValueError):
+            app.required_alternatives(op, {"properties": {"channel_id": {}, "channel-id": {}}})
+        with self.assertRaises(ValueError):
+            app.required_alternatives(op, {"properties": {"handle": {}}})
+
+    def test_all_bundled_alternatives_resolve_to_documented_fields(self):
+        for name, op in app.OPERATIONS.items():
+            with self.subTest(operation=name):
+                schema = app.input_schema(op)
+                groups = app.required_alternatives(op, schema)
+                self.assertTrue(all(field in schema["properties"] for group in groups for field in group))
+
     def test_discovery_pagination_and_status(self):
         self.assertEqual(app.list_operations(limit=100)["total"], 197)
         rows = app.list_operations(platform="reddit")["operations"]
