@@ -1,0 +1,226 @@
+{
+  "repo_notes": [
+    {
+      "content": ""
+    },
+    {
+      "content": "Include a rendered clickable Markdown homepage link [SocialMediaScraper](https://socialmediascraper.org/) in Overview and the Getting Started closing next-steps section. Use a real external Markdown anchor, not plain text or a code block. Explain that the MIT adapter and offline discovery/inspection/previews are free, while real API data requests require the customer own key and prepaid credits. Preserve the local stdio four-tool versus hosted-service distinctions and do not claim live paid/OAuth testing."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What socialmediascraper-mcp is: a Python stdio MCP adapter over the SocialMediaScraper REST API with 197 operations and 20 research skills. Repo layout, safety-first philosophy, links to child pages.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Getting Started and Installation",
+      "purpose": "Python 3.11+ venv install, uvx usage, MCP client config in mcp.json, environment variables, running the offline walkthrough.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Packaging and Project Metadata",
+      "purpose": "pyproject.toml build config, dependencies (mcp, jsonschema), console script entrypoint, bundled openapi.json package data, context7.json, plugin.json manifest, LICENSE and .gitignore.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Integration Surfaces",
+      "purpose": "Comparison of hosted MCP (Streamable HTTP + OAuth), local Python stdio adapter, Node dev client, and direct REST usage.",
+      "parent": "Overview",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Server Architecture",
+      "purpose": "How src/socialmediascraper_mcp/server.py works end to end: catalog loading, tools, validation, execution gating. Links to child pages.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "MCP Tool Contract",
+      "purpose": "Detailed semantics of list_operations, describe_operation, preview_request, execute_request: arguments, outputs, errors.",
+      "parent": "Server Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Operation Catalog and Schema Validation",
+      "purpose": "Bundled openapi.json parsing, OPERATIONS index, input schema derivation from query/body, x-required-any-of alternatives, Draft202012Validator usage.",
+      "parent": "Server Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Request Planning, Execution and Safety Controls",
+      "purpose": "request_plan and send: idempotency keys, process budget reservation, ATTEMPTS/LOCK, NoRedirect, timeouts, 2 MiB cap, API key redaction, paid-request gating.",
+      "parent": "Server Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Authentication, Pricing and Billing",
+      "purpose": "API keys, x-api-key header, snapshot estimates, price_version confirmation, process budget vs account caps, credits and error codes.",
+      "parent": "Server Architecture",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Operation Reference",
+      "purpose": "Overview of the 198 per-operation docs in docs/operations: common structure (route, schema, fixture, plan, errors) and platform groupings.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "YouTube Operations",
+      "purpose": "Search, hashtag search, typeahead, shorts, trending, transcripts, comment replies, sponsors; pagination with continuationToken.",
+      "parent": "Operation Reference",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Reddit, Rumble and Snapchat Operations",
+      "purpose": "Subreddit, post, comments, search and transcript endpoints for Reddit; Rumble channel/video/comments/search; Snapchat profile and spotlight.",
+      "parent": "Operation Reference",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Audio Platform Operations (Spotify, SoundCloud)",
+      "purpose": "Spotify artist/album/track/playlist/podcast/search and SoundCloud artist/track operations.",
+      "parent": "Operation Reference",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "TikTok, Threads and Telegram Operations",
+      "purpose": "TikTok ad library, comments, collections, trending feed; Threads posts/profile/search; Telegram channel and posts.",
+      "parent": "Operation Reference",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Research Skills",
+      "purpose": "The 20 canonical research skills: what they are, how docs/skills and docs/skill-instructions relate, installation via skills CLI.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Skill Guides Catalog",
+      "purpose": "Per-skill guides in docs/skills: creator discovery, competitor research, comment/FAQ/transcript research, campaign reports, content briefs, platform-specific audits.",
+      "parent": "Research Skills",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Upstream Skill Instructions",
+      "purpose": "docs/skill-instructions sources, SOURCE.md provenance, and how instructions map byte-for-byte to installed guides.",
+      "parent": "Research Skills",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Quality, Verification and Operations",
+      "purpose": "How the project proves correctness and helps users diagnose problems. Links to child pages.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Test Suite and Offline Walkthrough",
+      "purpose": "tests/test_adapter.py coverage (stdio and in-memory clients, mocked HTTP, budget/duplicate boundaries) and examples/offline_walkthrough.py.",
+      "parent": "Quality, Verification and Operations",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Verification and Provenance Records",
+      "purpose": "docs/verification.md methodology and verification-provenance.json: pinned commits, SHA-256 skill hashes, counters, zero paid queries.",
+      "parent": "Quality, Verification and Operations",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Troubleshooting",
+      "purpose": "Common failures: silent stdio startup, schema spelling, alternatives groups, paid-execution gating errors, timeouts, coverage gaps.",
+      "parent": "Quality, Verification and Operations",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Glossary",
+      "purpose": "Definitions of MCP, stdio transport, snapshot estimate, price version, idempotency key, process budget, offline planner, alternatives group (x-required-any-of), live status, continuation token, skills, provenance, with code pointers.",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    }
+  ]
+}
