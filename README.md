@@ -29,7 +29,7 @@ Configure a compatible MCP client using your absolute executable path:
 }
 ```
 
-Windows uses `.venv/Scripts/socialmediascraper-mcp.exe`. See [installation and connection checks](docs/getting-started.md) for a reproducible MCP-client example. Client configuration locations vary; these examples do not claim every desktop UI was tested.
+Windows uses `.venv/Scripts/socialmediascraper-mcp.exe`. See [installation and connection checks](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/getting-started.md) for a reproducible MCP-client example. Client configuration locations vary; these examples do not claim every desktop UI was tested.
 
 Try this prompt:
 
@@ -46,20 +46,20 @@ The agent should call `list_operations`, `describe_operation` and `preview_reque
 | `preview_request` | Validate one request and inspect its plan | Offline |
 | `execute_request` | Send one explicitly approved request | Paid; disabled by default |
 
-Read the [complete tool arguments](docs/tools.md), [authentication and billing](docs/authentication-and-billing.md), and [troubleshooting](docs/troubleshooting.md). Operation-specific fields matter: the adapter does not pretend one profile or comments schema works everywhere.
+Read the [complete tool arguments](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/tools.md), [authentication and billing](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/authentication-and-billing.md), and [troubleshooting](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/troubleshooting.md). Operation-specific fields matter: the adapter does not pretend one profile or comments schema works everywhere.
 
 ## Choose a research workflow
 
 | Goal | Guide |
 | --- | --- |
-| Build a sourced creator shortlist | [Creator discovery](docs/skills/social-media-creator-discovery.md) |
-| Compare competitors' public content | [Competitor research](docs/skills/social-media-competitor-research.md) |
-| Organize recurring audience questions | [Comment research](docs/skills/social-media-comment-research.md) and [FAQ research](docs/skills/social-media-faq-research.md) |
-| Prepare source-backed video summaries or retrieval inputs | [Transcript research](docs/skills/social-media-transcript-research.md) |
-| Compare a defined campaign cohort | [Campaign reports](docs/skills/social-media-campaign-report.md) |
-| Develop an original brief from public evidence | [Content briefs](docs/skills/social-media-content-brief.md) |
+| Build a sourced creator shortlist | [Creator discovery](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-creator-discovery.md) |
+| Compare competitors' public content | [Competitor research](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-competitor-research.md) |
+| Organize recurring audience questions | [Comment research](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-comment-research.md) and [FAQ research](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-faq-research.md) |
+| Prepare source-backed video summaries or retrieval inputs | [Transcript research](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-transcript-research.md) |
+| Compare a defined campaign cohort | [Campaign reports](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-campaign-report.md) |
+| Develop an original brief from public evidence | [Content briefs](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/social-media-content-brief.md) |
 
-[All 20 Skills](docs/skills/index.md) have individual guides. Install the original MIT instruction collection:
+[All 20 Skills](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/skills/index.md) have individual guides. Install the original MIT instruction collection:
 
 ```sh
 npx skills add aistudio12/socialmediascraper-skills
@@ -75,9 +75,9 @@ Installing instructions does not fetch data, create a recurring monitor or make 
 
 ## Explore all 197 operations
 
-[The operation reference](docs/operations/index.md) provides methods, routes, exact input schemas, parameter constraints, required alternatives, snapshot prices, pagination notes, declared errors and **validated offline request plans**.
+[The operation reference](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/operations/index.md) provides methods, routes, exact input schemas, parameter constraints, required alternatives, snapshot prices, pagination notes, declared errors and **validated offline request plans**.
 
-Examples: [TikTok profiles](docs/operations/tiktok_profile.md), [YouTube profiles](docs/operations/youtube_profile.md), [Instagram profiles](docs/operations/instagram_profile.md), and [Reddit comment POST requests](docs/operations/reddit_post_comments_post.md).
+Examples: [TikTok profiles](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/operations/tiktok_profile.md), [YouTube profiles](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/operations/youtube_profile.md), [Instagram profiles](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/operations/instagram_profile.md), and [Reddit comment POST requests](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/operations/reddit_post_comments_post.md).
 
 The bundled OpenAPI snapshot declares 197 operations and version `2026-11-23.2`. A November 30, 2026 read of the [current OpenAPI](https://socialmediascraper.org/openapi.json) found the same version and operation IDs, but an additional optional `x-price-version` header on all 197 operations. The version string therefore does not establish request-contract parity. These schemas, offline plans and snapshot prices are reference material; compare the current OpenAPI, [official catalog](https://socialmediascraper.org/apis/) and [current pricing](https://socialmediascraper.org/pricing/) before optional paid execution. This comparison made no paid data request.
 
@@ -85,15 +85,15 @@ The bundled OpenAPI snapshot declares 197 operations and version `2026-11-23.2`.
 
 | Integration | Transport/authentication | Best starting point |
 | --- | --- | --- |
-| This adapter | Local stdio; no key for offline tools, local customer key for execution | [Local setup](docs/getting-started.md) |
-| Hosted MCP | Streamable HTTP with documented OAuth or an existing bearer key | [Hosted MCP guide](docs/hosted-mcp.md) |
+| This adapter | Local stdio; no key for offline tools, local customer key for execution | [Local setup](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/getting-started.md) |
+| Hosted MCP | Streamable HTTP with documented OAuth or an existing bearer key | [Hosted MCP guide](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/hosted-mcp.md) |
 | Direct REST | HTTPS with `x-api-key` and `Idempotency-Key` | [Official API docs](https://socialmediascraper.org/docs/) |
 
 Hosted tool names and spending controls differ from this adapter. The [native Node implementation](https://github.com/aistudio12/socialmediascraper-mcp-node) is also available as a GitHub development release; it is not published on npm.
 
 ## Move from preview to real data
 
-Create and manage a customer key on the [website](https://socialmediascraper.org/), read [the API docs](https://socialmediascraper.org/docs/) and [pricing](https://socialmediascraper.org/pricing/), then follow [explicit execution](docs/authentication-and-billing.md). Keep keys in your secret environment, not a prompt, repository or URL.
+Create and manage a customer key on the [website](https://socialmediascraper.org/), read [the API docs](https://socialmediascraper.org/docs/) and [pricing](https://socialmediascraper.org/pricing/), then follow [explicit execution](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/authentication-and-billing.md). Keep keys in your secret environment, not a prompt, repository or URL.
 
 The local process budget reserves snapshot estimates, resets on restart, and is not shared across processes. It is not an account-level or server-enforced billing cap. Requests are single-shot, with no automatic retry, redirects or pagination. A timeout does not prove a request was free.
 
@@ -101,11 +101,11 @@ The local process budget reserves snapshot estimates, resets on restart, and is 
 
 The Python 0.1.1 runtime passed **18 tests**, including actual stdio MCP transport, offline tools, strict parameter validation, required-alternative handling, opt-in checks, duplicate protection and mocked HTTP execution. Documentation generation validated **197/197 offline request plans**, with network opening prohibited. These checks made no paid data query and do not certify live data accuracy, all client interfaces or billing.
 
-[Source and verification details](docs/verification.md) state the revisions and limits. The optional [Agent Plugins manifests](plugin.json) have their own pinned runtime revision; do not assume they track documentation changes.
+[Source and verification details](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/docs/verification.md) state the revisions and limits. The optional [Agent Plugins manifests](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/plugin.json) have their own pinned runtime revision; do not assume they track documentation changes.
 
 ## License
 
-MIT for this client and the original Skill instructions. Commercial API data access is governed separately by the [service terms](https://socialmediascraper.org/terms/) and [privacy policy](https://socialmediascraper.org/privacy/). See [LICENSE](LICENSE).
+MIT for this client and the original Skill instructions. Commercial API data access is governed separately by the [service terms](https://socialmediascraper.org/terms/) and [privacy policy](https://socialmediascraper.org/privacy/). See [LICENSE](https://github.com/aistudio12/socialmediascraper-mcp/blob/3b0bf87ff001027af9768ec769b55b66ef5aa127/LICENSE).
 
 ## Add the offline adapter to Kiro
 
