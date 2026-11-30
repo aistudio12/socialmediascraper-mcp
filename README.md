@@ -79,7 +79,7 @@ Installing instructions does not fetch data, create a recurring monitor or make 
 
 Examples: [TikTok profiles](docs/operations/tiktok_profile.md), [YouTube profiles](docs/operations/youtube_profile.md), [Instagram profiles](docs/operations/instagram_profile.md), and [Reddit comment POST requests](docs/operations/reddit_post_comments_post.md).
 
-The live OpenAPI was read on November 30, 2026. Its operation definitions match the bundled 197-operation snapshot, version `2026-11-23.2`; only its top-level title and description differ. The [official catalog](https://socialmediascraper.org/apis/) and [current pricing](https://socialmediascraper.org/pricing/) should be checked before paid execution.
+The bundled OpenAPI snapshot declares 197 operations and version `2026-11-23.2`. A November 30, 2026 read of the [current OpenAPI](https://socialmediascraper.org/openapi.json) found the same version and operation IDs, but an additional optional `x-price-version` header on all 197 operations. The version string therefore does not establish request-contract parity. These schemas, offline plans and snapshot prices are reference material; compare the current OpenAPI, [official catalog](https://socialmediascraper.org/apis/) and [current pricing](https://socialmediascraper.org/pricing/) before optional paid execution. This comparison made no paid data request.
 
 ## Local, hosted or REST?
 
