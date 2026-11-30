@@ -1,0 +1,188 @@
+{
+  "preparedAt": "2026-11-30T04:02:28.788985+00:00",
+  "mcpRuntimeSource": "0153137aaf8aec4643e99eba77934819e8bd2f6c",
+  "skillsSource": "bbaac55c18cadaf39066d4cf7266d247e9161bd0",
+  "operations": 197,
+  "validOfflinePlans": 197,
+  "skillGuides": 20,
+  "validOfflineSkillToolCalls": 60,
+  "runtimeTestsPassed": 18,
+  "newStdioWalkthrough": "passed",
+  "paidQueriesMade": 0,
+  "localLinksBroken": 0,
+  "context7ConfigSchema": "valid",
+  "published": false,
+  "context7Refreshed": false,
+  "skills": [
+    {
+      "skill": "facebook-ad-creative-research",
+      "guide": "docs/skills/facebook-ad-creative-research.md",
+      "sourceInstructions": "docs/skill-instructions/facebook-ad-creative-research.md",
+      "instructionsSHA256": "2ef4a20c6f582ce4cee3d687d5d966660f050a435c7a5ef9f385a2c66139bc42",
+      "guideSHA256": "d03dfdd221994cc115270ccc84abc0be3d0e01a41872a4c326626a0618858634",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "instagram-reels-audit",
+      "guide": "docs/skills/instagram-reels-audit.md",
+      "sourceInstructions": "docs/skill-instructions/instagram-reels-audit.md",
+      "instructionsSHA256": "03837d64a58f83ed71b252fb6c336c316ed33e8b34b52bcf8140d8fb91b125d4",
+      "guideSHA256": "43789832bf57151751e06e79db660220e8003ccc4abff8b2dcd4a526f92923d6",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "linkedin-company-research",
+      "guide": "docs/skills/linkedin-company-research.md",
+      "sourceInstructions": "docs/skill-instructions/linkedin-company-research.md",
+      "instructionsSHA256": "9fc2657badc724fbc5c9f89f72dac2d0c831b7f5d4677c0ec61552c2eed46e9e",
+      "guideSHA256": "86823dac168e9d33e4b5fc602ec68896fff9e32bb95e2fb493b2e01c4c84d41f",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "pinterest-board-research",
+      "guide": "docs/skills/pinterest-board-research.md",
+      "sourceInstructions": "docs/skill-instructions/pinterest-board-research.md",
+      "instructionsSHA256": "0107dc6c13a4061ebdcf7f2bc44b305aae23c4c24c6a60fb511916142071227b",
+      "guideSHA256": "999067ee272f871c72fb70586a65eede5de8dba4c96b8c9c6867758e26433bd6",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "reddit-product-feedback",
+      "guide": "docs/skills/reddit-product-feedback.md",
+      "sourceInstructions": "docs/skill-instructions/reddit-product-feedback.md",
+      "instructionsSHA256": "4d50743a8380aa95cf8fdc2b614029cec35bff2bc5a2077bb72b9550cc8aaaf2",
+      "guideSHA256": "f1d442671b6ffd6f7d59ce23145b33690c41f1c969a9d7222d7d685475ad39d8",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-content-change-report",
+      "guide": "docs/skills/social-content-change-report.md",
+      "sourceInstructions": "docs/skill-instructions/social-content-change-report.md",
+      "instructionsSHA256": "f6f9d250932846eb91ab6c276da6ab3f54c83bf612f96b6e4b5aef6f39e6e3f7",
+      "guideSHA256": "7cd56e26aa76b7ccafbd5a80cda2a5f123841e345a2a9238db7f7890df6976fe",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-campaign-report",
+      "guide": "docs/skills/social-media-campaign-report.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-campaign-report.md",
+      "instructionsSHA256": "a0bdbed3b956e717447a2f5d98e5abb38174d646bb610ab3b14d11f36cdb973b",
+      "guideSHA256": "1754d3b319a9ed20020a6b283c5fd64a002205285cb6a40a51ce078171f78b77",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-comment-research",
+      "guide": "docs/skills/social-media-comment-research.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-comment-research.md",
+      "instructionsSHA256": "651821d109cd649306bf8bea301ae6c22b1597e97b216f16bee74a72a07525a4",
+      "guideSHA256": "2996fe3d78052b7022f9d69d4a9d108c6fed2de241585e6e41787398a6edbcda",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-competitor-research",
+      "guide": "docs/skills/social-media-competitor-research.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-competitor-research.md",
+      "instructionsSHA256": "a8b2818af5dfd9f119fa892e4df669e21a3dddc900d27214e8887053f40b5b00",
+      "guideSHA256": "6b219be3f9b3ced4ef083bdc3cba221f7cca29ce9aeb1a44e64fefe0939ff99e",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-content-brief",
+      "guide": "docs/skills/social-media-content-brief.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-content-brief.md",
+      "instructionsSHA256": "e2b73bafdee7936db5c2b96fc60e8fc76a36e11160616007918fcb04859ff900",
+      "guideSHA256": "f7fb03ff86c80429db7352edafab142437ab5e56c68a62edb48c93ccf5b6b59e",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-creator-discovery",
+      "guide": "docs/skills/social-media-creator-discovery.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-creator-discovery.md",
+      "instructionsSHA256": "c3b2eac26f9cbfe0662f49820222896efd05b07e8ffc564344f28590be1e08ce",
+      "guideSHA256": "3662f54f3a6fa51a1c852e40c9b480da520c4bef2a95abf63aad84680dbc36e0",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-faq-research",
+      "guide": "docs/skills/social-media-faq-research.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-faq-research.md",
+      "instructionsSHA256": "18fef7f6be4e777f115ad204ae2fc64d577cd86924a8f13b370e8f93f36bd3d2",
+      "guideSHA256": "dd268b9420c38269fa5c9380f1ce67c071b99becfcff11a48a1634eeb7e30793",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "social-media-transcript-research",
+      "guide": "docs/skills/social-media-transcript-research.md",
+      "sourceInstructions": "docs/skill-instructions/social-media-transcript-research.md",
+      "instructionsSHA256": "0460d2cc9f0c6cbee20d00ac9b54cae346c7993d64446a194369601949508095",
+      "guideSHA256": "dfbfcb2bca199c12b30954ec5ed203fc6c45ff80855658e65b7e05ea3bc0abab",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "socialmediascraper-api",
+      "guide": "docs/skills/socialmediascraper-api.md",
+      "sourceInstructions": "docs/skill-instructions/socialmediascraper-api.md",
+      "instructionsSHA256": "a1127b0e1c05321b6cf28864ff05dbd93b33694bf12c6efd274dfcf6037abfeb",
+      "guideSHA256": "41e15ff44cbe4026ffbd36e9f710b988fca21d67a3dca60d0d50836fd0ee7866",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "threads-topic-research",
+      "guide": "docs/skills/threads-topic-research.md",
+      "sourceInstructions": "docs/skill-instructions/threads-topic-research.md",
+      "instructionsSHA256": "787e60937e860802f2b420c73c8fe7fd5db589555a2621ec234704b057742d49",
+      "guideSHA256": "0d9a427ed0566d6f3ee61779ca756fda54f65145febce5808e25ee28421e78b2",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "tiktok-creator-shortlist",
+      "guide": "docs/skills/tiktok-creator-shortlist.md",
+      "sourceInstructions": "docs/skill-instructions/tiktok-creator-shortlist.md",
+      "instructionsSHA256": "92ac1b41b23fd1b4ba3f84cd5a43d1a470d0371e094ee2aa1228831a9ca19826",
+      "guideSHA256": "6397df8446d251a9659a2390cf8dc158fdc6760378d634521956961507cc183e",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "tiktok-shop-product-research",
+      "guide": "docs/skills/tiktok-shop-product-research.md",
+      "sourceInstructions": "docs/skill-instructions/tiktok-shop-product-research.md",
+      "instructionsSHA256": "2b89a3a3747b3c69669ffb73ff35f6e3ffcf1b859bc30436edc75bf7d58bac97",
+      "guideSHA256": "8326a962f4e3a069955205d30048c8567ca6cd23bc21ba3e499e4f5b05635203",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "x-brand-conversation-research",
+      "guide": "docs/skills/x-brand-conversation-research.md",
+      "sourceInstructions": "docs/skill-instructions/x-brand-conversation-research.md",
+      "instructionsSHA256": "ab72fd75da609cf026d76011746845323bbf7fade980cba4d11d4bf4d7d57bb3",
+      "guideSHA256": "70837fd98b1770f1a2ec2da3325f196ef66f0ecc39ac94092d0d8d8ed4045a06",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "youtube-sponsor-research",
+      "guide": "docs/skills/youtube-sponsor-research.md",
+      "sourceInstructions": "docs/skill-instructions/youtube-sponsor-research.md",
+      "instructionsSHA256": "868454ce884c6f6e7a1a0789cbf2c074e07c82a456cfbe7ea44afc3730e24c64",
+      "guideSHA256": "477906d97a8af93b89d714929e02166eeee461ad3e74217922738b9c7f97b00f",
+      "context7Search": "not_yet_refreshed_or_verified"
+    },
+    {
+      "skill": "youtube-video-evidence-brief",
+      "guide": "docs/skills/youtube-video-evidence-brief.md",
+      "sourceInstructions": "docs/skill-instructions/youtube-video-evidence-brief.md",
+      "instructionsSHA256": "b3ee5f2f0508ef436e4b1141582c39419189902623e9bda712fb53d76b9ed192",
+      "guideSHA256": "8bb17ce93d4ed663c1be3f0675e25f87d56fbb9350405ad23214062d4ede6aae",
+      "context7Search": "not_yet_refreshed_or_verified"
+    }
+  ],
+  "skillsCLIInstall": {
+    "verifiedAt": "2026-11-30T04:03:25.276341+00:00",
+    "version": "1.5.18",
+    "nodeVersion": "v22.22.3",
+    "projectScoped": true,
+    "installed": 20,
+    "hashMatches": 20,
+    "skillsSource": "bbaac55c18cadaf39066d4cf7266d247e9161bd0",
+    "paidRequestsMade": 0
+  }
+}
