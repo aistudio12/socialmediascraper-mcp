@@ -1,0 +1,9 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SocialMediaScraper MCP",
+  "description": "Python stdio MCP server for public social-media research through SocialMediaScraper: offline operation discovery, schema inspection and request previews, optional paid API execution, and 20 research Skills.",
+  "branch": "main",
+  "folders": ["docs"],
+  "excludeFolders": ["tests", ".github", ".venv", "node_modules", "archive"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE.md"]
+}

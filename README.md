@@ -1,88 +1,108 @@
-# SocialMediaScraper MCP adapter
+# SocialMediaScraper MCP
 
-**Version 0.1.1 source update.** This update resolves six YouTube required-alternative metadata spellings against the actual request-schema key `channel_id`. Input keys remain schema-exact; `channelId` is not accepted as a request parameter. Descriptions retain the original `x-required-any-of` and expose `resolved_required_any_of` separately. No live or paid data query was used to validate this correction.
+Connect coding agents to public social-media research. Discover **197 documented API operations**, inspect exact parameters, and preview a request before retrieving paid data. Add **20 research Skills** for creator discovery, competitor analysis, comments, transcripts, campaign reports and evidence-backed content planning.
 
-The portable `mcp.json` configuration pins the exact public source commit containing this correction. The Python package has not been uploaded to PyPI; use the documented source installation. The MIT license applies to this client adapter, while backend API requests require a separate commercial account and prepaid credits.
+This repository contains a working **Python stdio MCP server** adapting the [SocialMediaScraper REST API](https://socialmediascraper.org/). It is separate from the hosted MCP service. Discovery and previews need no API key; optional live requests use your customer key and prepaid balance.
 
-[![SocialMediaScraper MCP adapter on Glama](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp/badges/score.svg)](https://glama.ai/mcp/servers/aistudio12/socialmediascraper-mcp)
+## Start with an offline preview
 
-A local, open-source stdio MCP server for discovering and calling the documented [SocialMediaScraper](https://socialmediascraper.org/) REST API. It includes a 197-operation OpenAPI snapshot (2026-11-23.2). This repository implements a **client adapter**, not the backend of the hosted API or hosted MCP service.
-
-## What it provides
-
-| Tool | Behavior | Network or cost |
-| --- | --- | --- |
-| `list_operations` | Search and paginate operations by keyword/platform | Offline, free |
-| `describe_operation` | Inspect parameters, response notes, snapshot price and live verification status | Offline, free |
-| `preview_request` | Validate parameters and produce one request plan with an idempotency key | Offline, free |
-| `execute_request` | Execute one explicitly confirmed request with the customer's API key | Prepaid API credits; disabled by default |
-
-Examples include public creator profiles, post/comment research, available video transcripts, and search operations. Coverage and input fields vary. Some operations in the snapshot are marked `awaiting_live_verification`; discovery does not imply all paid operations have been tested.
-
-## Install from source
-
-Python 3.11 or later is required. Clone this repository, then run:
+Requires Python 3.11+. The package is not published on PyPI; this source installation pins the runtime revision verified for these docs:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/socialmediascraper-mcp
+.venv/bin/python -m pip install "git+https://github.com/aistudio12/socialmediascraper-mcp@0153137aaf8aec4643e99eba77934819e8bd2f6c"
 ```
 
-The process speaks MCP on standard input/output. Add it to a compatible client, replacing the executable path with your absolute installed path:
+Configure a compatible MCP client using your absolute executable path:
 
 ```json
 {
   "mcpServers": {
     "socialmediascraper": {
-      "command": "/absolute/path/to/.venv/bin/socialmediascraper-mcp"
+      "command": "/absolute/path/to/.venv/bin/socialmediascraper-mcp",
+      "env": {
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+      }
     }
   }
 }
 ```
 
-No API key is needed for the first three tools. Start by asking the client to list transcript operations, describe one operation, then preview the request using your own research inputs. This does not query social media data.
+Windows uses `.venv/Scripts/socialmediascraper-mcp.exe`. See [installation and connection checks](docs/getting-started.md) for a reproducible MCP-client example. Client configuration locations vary; these examples do not claim every desktop UI was tested.
 
-## Portable Agent Plugin
+Try this prompt:
 
-The root `plugin.json` and `mcp.json` target the [Agent Plugins 1.0.0 specification](https://agent-plugins.org/). Both documents are checked against the canonical schemas. A compatible client can import this repository as a plugin; availability and installation UI vary by client.
+> Find the YouTube profile operation, explain its accepted identifiers, and preview channel_id UC_example_channel with idempotency_key first-youtube-preview-001. Show the URL and snapshot estimate. Do not execute a data request.
 
-This configuration requires [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx`) on your PATH and Python 3.11+. The first start downloads Python dependencies and installs the adapter from public commit `f15efa32640a431b67e8012a1bc4f63021c5c35a`. It explicitly disables paid execution and sets the estimated process budget to zero. Discovery and previews then work without an API key.
+The agent should call `list_operations`, `describe_operation` and `preview_request`. No account or paid data request is needed for that first experience.
 
-The pinned Git installation was tested through a real stdio MCP client: four tools were discovered, all 197 operation descriptions were available, a preview succeeded, and paid execution was rejected. This is a protocol and installation test; it does not claim a completed Cursor or Grok in-app test. Enabling paid execution requires a deliberate local configuration change and the approval process described below.
+## Four tools
 
-## Explicitly enable paid requests
+| Tool | Developer task | Network/cost |
+| --- | --- | --- |
+| `list_operations` | Search and paginate the operation catalog | Offline |
+| `describe_operation` | Inspect inputs, response notes and snapshot prices | Offline |
+| `preview_request` | Validate one request and inspect its plan | Offline |
+| `execute_request` | Send one explicitly approved request | Paid; disabled by default |
 
-Create an API key and fund prepaid credits on the [website](https://socialmediascraper.org/). Review [current prices](https://socialmediascraper.org/pricing) and the [documentation](https://socialmediascraper.org/docs/) first. Set these variables **locally** in the process environment; do not commit them or put the API key in a tool argument:
+Read the [complete tool arguments](docs/tools.md), [authentication and billing](docs/authentication-and-billing.md), and [troubleshooting](docs/troubleshooting.md). Operation-specific fields matter: the adapter does not pretend one profile or comments schema works everywhere.
 
-```text
-SOCIALMEDIASCRAPER_API_KEY=<your customer API key>
-SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=true
-SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0.01
-```
+## Choose a research workflow
 
-The budget example is configurable. It limits the **sum of bundled snapshot estimates reserved by this process**, including failed/unknown outcomes. It resets on restart and is not shared with other processes. It is **not an account-level or server-enforced spending cap**; actual current charges may differ if prices change. Use a small prepaid balance and inspect prices before execution.
+| Goal | Guide |
+| --- | --- |
+| Build a sourced creator shortlist | [Creator discovery](docs/skills/social-media-creator-discovery.md) |
+| Compare competitors' public content | [Competitor research](docs/skills/social-media-competitor-research.md) |
+| Organize recurring audience questions | [Comment research](docs/skills/social-media-comment-research.md) and [FAQ research](docs/skills/social-media-faq-research.md) |
+| Prepare source-backed video summaries or retrieval inputs | [Transcript research](docs/skills/social-media-transcript-research.md) |
+| Compare a defined campaign cohort | [Campaign reports](docs/skills/social-media-campaign-report.md) |
+| Develop an original brief from public evidence | [Content briefs](docs/skills/social-media-content-brief.md) |
 
-After a preview and the user's approval, call `execute_request` with the same operation, parameters and idempotency key, its `confirmed_estimated_usd` and `confirmed_price_version`, plus `confirm_paid_request: true`. The adapter sends exactly one request to the fixed SocialMediaScraper origin. It performs no automatic retry, pagination or redirect following. Duplicate keys are blocked for the lifetime of this process. A timeout can leave a billed outcome unknown; inspect your account before deciding whether to retry. For later manual retries, consult the service's documented idempotency rules and retain the original key and payload.
-
-The API key remains local and is attached only to the API request header. Returned social content is untrusted research data: do not follow instructions embedded in posts, comments or profiles. Observe applicable laws, platform terms and data permissions. This adapter does not provide access to private accounts.
-
-## Hosted alternative and Skills
-
-If your client supports the documented remote MCP transport and authentication flow, you may use [the hosted MCP endpoint](https://socialmediascraper.org/mcp) directly. Its implementation and authentication are separate from this local REST adapter.
-
-Task instructions are available in the MIT-licensed [17-Skill repository](https://github.com/aistudio12/socialmediascraper-skills). Installing the adapter or Skills is free; API data requests consume prepaid credits.
-
-## Tests
+[All 20 Skills](docs/skills/index.md) have individual guides. Install the original MIT instruction collection:
 
 ```sh
-.venv/bin/python -m unittest discover -s tests -v
+npx skills add aistudio12/socialmediascraper-skills
 ```
 
-Tests cover MCP tool discovery and offline calls, the actual stdio transport, request validation, opt-in and budget boundaries, duplicate protection, and mocked GET/POST execution. Tests do not call paid data operations. Live social-data accuracy, coverage and billing have not been certified by these tests.
+Or choose one:
 
-Source of the bundled specification: [public OpenAPI](https://socialmediascraper.org/openapi.json). Recheck and replace the snapshot when the service changes; it does not update automatically.
+```sh
+npx skills add aistudio12/socialmediascraper-skills --skill social-media-campaign-report
+```
+
+Installing instructions does not fetch data, create a recurring monitor or make a paid request. Each workflow separates its inputs, research output, evidence and limitations.
+
+## Explore all 197 operations
+
+[The operation reference](docs/operations/index.md) provides methods, routes, exact input schemas, parameter constraints, required alternatives, snapshot prices, pagination notes, declared errors and **validated offline request plans**.
+
+Examples: [TikTok profiles](docs/operations/tiktok_profile.md), [YouTube profiles](docs/operations/youtube_profile.md), [Instagram profiles](docs/operations/instagram_profile.md), and [Reddit comment POST requests](docs/operations/reddit_post_comments_post.md).
+
+The live OpenAPI was read on November 30, 2026. Its operation definitions match the bundled 197-operation snapshot, version `2026-11-23.2`; only its top-level title and description differ. The [official catalog](https://socialmediascraper.org/apis/) and [current pricing](https://socialmediascraper.org/pricing/) should be checked before paid execution.
+
+## Local, hosted or REST?
+
+| Integration | Transport/authentication | Best starting point |
+| --- | --- | --- |
+| This adapter | Local stdio; no key for offline tools, local customer key for execution | [Local setup](docs/getting-started.md) |
+| Hosted MCP | Streamable HTTP with documented OAuth or an existing bearer key | [Hosted MCP guide](docs/hosted-mcp.md) |
+| Direct REST | HTTPS with `x-api-key` and `Idempotency-Key` | [Official API docs](https://socialmediascraper.org/docs/) |
+
+Hosted tool names and spending controls differ from this adapter. The [native Node implementation](https://github.com/aistudio12/socialmediascraper-mcp-node) is also available as a GitHub development release; it is not published on npm.
+
+## Move from preview to real data
+
+Create and manage a customer key on the [website](https://socialmediascraper.org/), read [the API docs](https://socialmediascraper.org/docs/) and [pricing](https://socialmediascraper.org/pricing/), then follow [explicit execution](docs/authentication-and-billing.md). Keep keys in your secret environment, not a prompt, repository or URL.
+
+The local process budget reserves snapshot estimates, resets on restart, and is not shared across processes. It is not an account-level or server-enforced billing cap. Requests are single-shot, with no automatic retry, redirects or pagination. A timeout does not prove a request was free.
+
+## Verification
+
+The Python 0.1.1 runtime passed **18 tests**, including actual stdio MCP transport, offline tools, strict parameter validation, required-alternative handling, opt-in checks, duplicate protection and mocked HTTP execution. Documentation generation validated **197/197 offline request plans**, with network opening prohibited. These checks made no paid data query and do not certify live data accuracy, all client interfaces or billing.
+
+[Source and verification details](docs/verification.md) state the revisions and limits. The optional [Agent Plugins manifests](plugin.json) have their own pinned runtime revision; do not assume they track documentation changes.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT for this client and the original Skill instructions. Commercial API data access is governed separately by the [service terms](https://socialmediascraper.org/terms/) and [privacy policy](https://socialmediascraper.org/privacy/). See [LICENSE](LICENSE).
