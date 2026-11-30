@@ -1,0 +1,95 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aistudio12/socialmediascraper",
+  "description": "Public social research: profiles, posts, comments and transcripts. OAuth/API key; prepaid data.",
+  "title": "SocialMediaScraper",
+  "version": "1.0.1",
+  "websiteUrl": "https://socialmediascraper.org/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://socialmediascraper.org/mcp",
+      "headers": [
+        {
+          "description": "Optional direct authentication: Bearer followed by your own customer API key. OAuth-capable clients can use OAuth discovery instead. Data queries require prepaid credits.",
+          "isSecret": true,
+          "name": "Authorization"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "authentication": [
+        "OAuth",
+        "Bearer customer API key"
+      ],
+      "billing": "Prepaid USD credits. Installing a client configuration does not include free data queries.",
+      "documentation": "https://socialmediascraper.org/docs/mcp/",
+      "pricing": "https://socialmediascraper.org/pricing/",
+      "skillsDocumentationRepository": "https://github.com/aistudio12/socialmediascraper-skills",
+      "sourceCodeDisclosure": "Hosted service implementation is not published in the linked repositories. Python/Node repositories are client adapters; the Skills repository contains task instructions.",
+      "tools": [
+        "search_operations",
+        "get_operation",
+        "query",
+        "get_request",
+        "get_usage",
+        "get_limits"
+      ],
+      "validationScope": "Metadata and20/20Skill source installation verified. Catalog/discovery/preview are not live data retrieval. No paid API request executed; no server-enforced account spending cap is claimed.",
+      "metadataReleaseNote": "Directory metadata update only: adds installable client source and source-verified20-Skill onboarding. No hosted backend deployment or paid-query verification is claimed.",
+      "clientAdapters": [
+        {
+          "runtime": "Python3.11+",
+          "sourceRepository": "https://github.com/aistudio12/socialmediascraper-mcp",
+          "transport": "stdio",
+          "sourceCommit": "724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
+          "tools": [
+            "list_operations",
+            "describe_operation",
+            "preview_request",
+            "execute_request"
+          ],
+          "firstExperience": "The first3tools run offline without an API key. Paid execution is disabled by default.",
+          "sourceDisclosure": "Client REST adapter, not hosted MCP backend source"
+        },
+        {
+          "runtime": "Node.js20+",
+          "sourceRepository": "https://github.com/aistudio12/socialmediascraper-mcp-node",
+          "transport": "stdio",
+          "tools": [
+            "search_operations",
+            "inspect_operation",
+            "preview_request",
+            "execute_request"
+          ],
+          "firstExperience": "Discovery, inspection and preview use a bundled snapshot; optional paid execution requires separate enablement.",
+          "sourceDisclosure": "Native Node.js client REST adapter, not hosted MCP backend source"
+        }
+      ],
+      "skills": {
+        "repository": "https://github.com/aistudio12/socialmediascraper-skills",
+        "count": 20,
+        "sourceCommit": "bbaac55c18cadaf39066d4cf7266d247e9161bd0",
+        "license": "MIT",
+        "exampleInstall": "npx -y skills add aistudio12/socialmediascraper-skills --skill social-media-comment-research --agent codex",
+        "scope": "Distinct task instructions; installing them does not install a backend or fund paid API requests."
+      },
+      "sourceInstallationVerification": {
+        "date": "2026-11-30",
+        "officialSkillsCli": "1.5.18",
+        "node": "22.22.3",
+        "skillsInstalled": 20,
+        "skillFilesSha256Matched": 20,
+        "sourceCommit": "bbaac55c18cadaf39066d4cf7266d247e9161bd0",
+        "scope": "Isolated project installation and exact source byte fidelity only; no Skill runtime, hostedOAuth, data accuracy or billing certification."
+      },
+      "onboardingPrompt": "Choose either the hostedMCP or a local adapter. For a no-key local Python preview, use list_operations, describe_operation and preview_request, then stop before execute_request. Hosted tool names are different; inspect the selected connection docs.",
+      "developerGettingStarted": "https://github.com/aistudio12/socialmediascraper-mcp/blob/main/docs/getting-started.md",
+      "taskGuideExample": "https://github.com/aistudio12/socialmediascraper-mcp/blob/main/docs/skills/social-media-comment-research.md",
+      "developerDocsPublishedCommit": "724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
+      "metadataAutomationRepository": "https://github.com/aistudio12/socialmediascraper-mcp"
+    }
+  }
+}
