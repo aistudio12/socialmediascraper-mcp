@@ -6,7 +6,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/aistudio12/socialmediascraper-mcp@ea61504b618e53c7015c0d7524b1c994c1cd1c33",
+        "git+https://github.com/aistudio12/socialmediascraper-mcp@724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
         "socialmediascraper-mcp"
       ],
       "env": {
