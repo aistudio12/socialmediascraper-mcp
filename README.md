@@ -106,3 +106,15 @@ The Python 0.1.1 runtime passed **18 tests**, including actual stdio MCP transpo
 ## License
 
 MIT for this client and the original Skill instructions. Commercial API data access is governed separately by the [service terms](https://socialmediascraper.org/terms/) and [privacy policy](https://socialmediascraper.org/privacy/). See [LICENSE](LICENSE).
+
+## Add the offline adapter to Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=SocialMediaScraper&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faistudio12%2Fsocialmediascraper-mcp%40724ae6103d7f12b5212e3e60ad5399f2b64fd36e%22%2C%22socialmediascraper-mcp%22%5D%2C%22env%22%3A%7B%22SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS%22%3A%22false%22%2C%22SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD%22%3A%220%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Requires Python 3.11+, Git, and [uv/uvx](https://docs.astral.sh/uv/getting-started/installation/). This link pins runtime source `724ae6103d7f12b5212e3e60ad5399f2b64fd36e` and uses local stdio. It keeps paid requests disabled, process budget at zero, and automatic tool approvals empty. It does not install the separate hosted service or authorize account access. The first three discovery, description and request-preview tools work offline.
+
+First task: find a YouTube operation, inspect its required identifiers, and preview a request without executing it. Check the displayed method, URL and snapshot estimate. This configuration has protocol-level stdio checks; a Kiro UI end-to-end test is not claimed.
+
+## Support and service information
+
+For installation problems, [open an issue](https://github.com/aistudio12/socialmediascraper-mcp/issues). Do not include customer keys, tokens or private responses. For service access, see the [SocialMediaScraper website](https://socialmediascraper.org/), [API documentation](https://socialmediascraper.org/docs/), [pricing](https://socialmediascraper.org/pricing/), [privacy policy](https://socialmediascraper.org/privacy/) and [terms](https://socialmediascraper.org/terms/). MIT source installation is free; live API data access requires the customer key and prepaid credits.
