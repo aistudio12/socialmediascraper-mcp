@@ -41,8 +41,7 @@ jobs:
             -c "file://$RUNNER_TEMP/conda-output" -c conda-forge \
             python=3.11 socialmediascraper-mcp=0.1.1
           micromamba run -n installed-check python examples/conda-forge/test_stdio.py
-          micromamba list -n installed-check --json > "$RUNNER_TEMP/installed-conda-packages.json"
-          python -c 'import json,os; rows=json.load(open(os.environ["RUNNER_TEMP"]+"/installed-conda-packages.json")); assert all("conda-forge" in r.get("channel","") or "conda-output" in r.get("channel","") for r in rows), rows; print("CONDA_CHANNELS_OK defaults=0")'
+          micromamba run -n installed-check python examples/conda-forge/verify_channels.py
       - name: Remove isolated installation
         if: always()
         shell: bash
