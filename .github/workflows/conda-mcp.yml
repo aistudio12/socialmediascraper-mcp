@@ -1,0 +1,51 @@
+name: Conda recipe installation verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ubuntu-conda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Prepare conda-forge-only build tools
+        uses: mamba-org/setup-micromamba@add3a49764cedee8ee24e82dfde87f5bc2914462
+        with:
+          environment-name: recipe-builder
+          create-args: >-
+            --override-channels -c conda-forge
+            python=3.11 rattler-build=0.81.0 conda-smithy
+          condarc: |
+            channels:
+              - conda-forge
+            channel_priority: strict
+          cache-environment: false
+          cache-downloads: false
+          generate-run-shell: true
+          post-cleanup: all
+      - name: Lint original v1 recipe
+        shell: micromamba-shell {0}
+        run: conda-smithy recipe-lint examples/conda-forge
+      - name: Build fixed release and run packaged import and stdio tests
+        shell: micromamba-shell {0}
+        run: >-
+          rattler-build build
+          --recipe examples/conda-forge/recipe.yaml
+          --channel conda-forge
+          --output-dir "$RUNNER_TEMP/conda-output"
+      - name: Install built artifact in a separate environment
+        shell: micromamba-shell {0}
+        run: |
+          micromamba create -y -n installed-check --override-channels \
+            -c "file://$RUNNER_TEMP/conda-output" -c conda-forge \
+            python=3.11 socialmediascraper-mcp=0.1.1
+          micromamba run -n installed-check python examples/conda-forge/test_stdio.py
+          micromamba list -n installed-check --json > "$RUNNER_TEMP/installed-conda-packages.json"
+          python -c 'import json,os; rows=json.load(open(os.environ["RUNNER_TEMP"]+"/installed-conda-packages.json")); assert all("conda-forge" in r.get("channel","") or "conda-output" in r.get("channel","") for r in rows), rows; print("CONDA_CHANNELS_OK defaults=0")'
+      - name: Remove isolated installation
+        if: always()
+        shell: bash
+        run: |
+          micromamba env remove -y -n installed-check
+          echo CONDA_ISOLATED_ENVIRONMENT_REMOVED
