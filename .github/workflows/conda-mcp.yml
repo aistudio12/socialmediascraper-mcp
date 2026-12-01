@@ -47,5 +47,9 @@ jobs:
         if: always()
         shell: bash
         run: |
-          micromamba env remove -y -n installed-check
-          echo CONDA_ISOLATED_ENVIRONMENT_REMOVED
+          if [ -d "$MAMBA_ROOT_PREFIX/envs/installed-check" ]; then
+            micromamba env remove -y -n installed-check
+            echo CONDA_ISOLATED_ENVIRONMENT_REMOVED
+          else
+            echo CONDA_ISOLATED_ENVIRONMENT_NOT_CREATED
+          fi
