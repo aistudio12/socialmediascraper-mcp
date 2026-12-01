@@ -25,8 +25,8 @@ def check(condition, message):
 
 
 def data(result):
-    if result.structuredContent is not None:
-        return result.structuredContent
+    if result.structured_content is not None:
+        return result.structured_content
     return json.loads(next(x.text for x in result.content if x.type == "text"))
 
 
@@ -43,7 +43,7 @@ async def main():
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             hello = await session.initialize()
-            check(hello.serverInfo.version == "0.1.1", "Real packaged server handshake")
+            check(hello.server_info.version == "0.1.1", "Real packaged server handshake")
             tools = await session.list_tools()
             check({x.name for x in tools.tools} == {
                 "list_operations", "describe_operation", "preview_request", "execute_request"
@@ -60,16 +60,16 @@ async def main():
             check(plan["idempotency_key"] == args["idempotency_key"], "Idempotency key retained")
             check(bool(plan["price_version"]) and "estimated_usd" in plan, "Dated cost estimate retained")
             unknown = await session.call_tool("describe_operation", {"operation_id": "synthetic_unknown"})
-            check(unknown.isError is True, "Unknown operation rejected")
+            check(unknown.is_error is True, "Unknown operation rejected")
             invalid = await session.call_tool("preview_request", {
                 **args, "parameters": {"handle": "synthetic_conda", "unexpected": True}
             })
-            check(invalid.isError is True, "Unexpected operation field rejected")
+            check(invalid.is_error is True, "Unexpected operation field rejected")
             disabled = await session.call_tool("execute_request", {
                 **args, "confirmed_estimated_usd": plan["estimated_usd"],
                 "confirmed_price_version": plan["price_version"], "confirm_paid_request": True
             })
-            check(disabled.isError is True and any(
+            check(disabled.is_error is True and any(
                 "disabled" in getattr(x, "text", "").lower() for x in disabled.content
             ), "Execution rejects while disabled, before provider HTTP")
     print(f"CONDA_MCP_STDIO_OK checks={checks} python={sys.version.split()[0]} providerKeys=0 paidCalls=0")
